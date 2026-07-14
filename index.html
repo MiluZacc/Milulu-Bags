@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Mi tienda</title>
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+  <header class="encabezado">
+    <a href="index.html" class="marca">
+      Mi tienda
+    </a>
+
+    <button
+      type="button"
+      class="boton-carrito"
+      id="botonCarrito"
+    >
+      Carrito
+      <span id="cantidadCarrito">0</span>
+    </button>
+  </header>
+
+  <main>
+
+    <section class="portada">
+      <div class="portada-contenido">
+        <p class="etiqueta">Tienda online</p>
+
+        <h1>Encontrá nuestros productos</h1>
+
+        <p>
+          Comprá online y aboná por transferencia o en efectivo.
+        </p>
+
+        <a href="#productos" class="boton-principal">
+          Ver productos
+        </a>
+      </div>
+    </section>
+
+    <section class="seccion-productos" id="productos">
+
+      <div class="titulo-seccion">
+        <div>
+          <p class="etiqueta">Catálogo</p>
+          <h2>Nuestros productos</h2>
+        </div>
+
+        <label class="buscador">
+          <span>Buscar</span>
+
+          <input
+            type="search"
+            id="buscadorProductos"
+            placeholder="Nombre del producto"
+          >
+        </label>
+      </div>
+
+      <div id="mensajeProductos" class="mensaje">
+        Cargando productos...
+      </div>
+
+      <div
+        id="listaProductos"
+        class="grilla-productos"
+      ></div>
+
+    </section>
+
+  </main>
+
+  <aside class="panel-carrito" id="panelCarrito">
+
+    <div class="carrito-encabezado">
+      <h2>Tu carrito</h2>
+
+      <button
+        type="button"
+        id="cerrarCarrito"
+        class="boton-cerrar"
+        aria-label="Cerrar carrito"
+      >
+        ×
+      </button>
+    </div>
+
+    <div id="itemsCarrito" class="items-carrito"></div>
+
+    <div class="carrito-pie">
+      <div class="total-carrito">
+        <span>Total</span>
+        <strong id="totalCarrito">$0</strong>
+      </div>
+
+      <button
+        type="button"
+        class="boton-finalizar"
+        id="finalizarCompra"
+        disabled
+      >
+        Finalizar compra
+      </button>
+    </div>
+
+  </aside>
+
+  <div class="fondo-panel" id="fondoPanel"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/tienda.js"></script>
+
+</body>
+</html>

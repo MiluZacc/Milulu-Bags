@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Orden generada</title>
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+  <header class="encabezado">
+    <a href="index.html" class="marca">
+      Mi tienda
+    </a>
+  </header>
+
+  <main class="orden-contenedor">
+
+    <section class="orden-tarjeta">
+
+      <div class="orden-icono">✓</div>
+
+      <p class="etiqueta orden-etiqueta">
+        Pedido recibido
+      </p>
+
+      <h1>¡Tu orden fue generada!</h1>
+
+      <p class="orden-introduccion">
+        Guardá tu número de orden para identificar tu compra.
+      </p>
+
+      <div class="numero-orden-bloque">
+        <span>Número de orden</span>
+
+        <strong id="numeroOrden">
+          Cargando...
+        </strong>
+      </div>
+
+      <div class="total-orden">
+        <span>Total de productos</span>
+
+        <strong id="totalOrden">
+          $0
+        </strong>
+      </div>
+
+      <div id="contenidoPago"></div>
+
+      <a href="index.html" class="boton-seguir-comprando">
+        Volver a la tienda
+      </a>
+
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/orden.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Finalizar compra</title>
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+  <header class="encabezado">
+    <a href="index.html" class="marca">
+      Mi tienda
+    </a>
+
+    <a href="index.html" class="boton-volver">
+      Volver a la tienda
+    </a>
+  </header>
+
+  <main class="checkout-contenedor">
+
+    <section class="checkout-formulario">
+
+      <div class="checkout-titulo">
+        <p class="etiqueta">Finalizar compra</p>
+        <h1>Datos del pedido</h1>
+      </div>
+
+      <form id="formularioCheckout">
+
+        <div class="grupo-campo">
+          <label for="nombreCliente">
+            Nombre y apellido
+          </label>
+
+          <input
+            type="text"
+            id="nombreCliente"
+            maxlength="150"
+            required
+          >
+        </div>
+
+        <div class="grupo-campo">
+          <label for="telefonoCliente">
+            WhatsApp
+          </label>
+
+          <input
+            type="tel"
+            id="telefonoCliente"
+            maxlength="40"
+            placeholder="Ejemplo: 11 1234 5678"
+            required
+          >
+        </div>
+
+        <div class="grupo-campo">
+          <label for="emailCliente">
+            Correo electrónico
+          </label>
+
+          <input
+            type="email"
+            id="emailCliente"
+            maxlength="150"
+            placeholder="Opcional"
+          >
+        </div>
+
+        <fieldset class="grupo-opciones">
+          <legend>Forma de entrega</legend>
+
+          <label class="opcion-checkout">
+            <input
+              type="radio"
+              name="modalidadEntrega"
+              value="retiro"
+              checked
+            >
+
+            <span>
+              <strong>Retiro</strong>
+              <small>
+                Coordinaremos el lugar y horario de retiro.
+              </small>
+            </span>
+          </label>
+
+          <label class="opcion-checkout">
+            <input
+              type="radio"
+              name="modalidadEntrega"
+              value="envio"
+            >
+
+            <span>
+              <strong>Envío a coordinar</strong>
+              <small>
+                El costo del envío no está incluido en el total.
+              </small>
+            </span>
+          </label>
+        </fieldset>
+
+        <div
+          class="grupo-campo campo-direccion oculto"
+          id="contenedorDireccion"
+        >
+          <label for="direccionCliente">
+            Dirección de entrega
+          </label>
+
+          <textarea
+            id="direccionCliente"
+            rows="3"
+            maxlength="255"
+            placeholder="Calle, número, localidad y referencias"
+          ></textarea>
+
+          <p class="ayuda-campo">
+            El envío y su costo se coordinarán por WhatsApp.
+          </p>
+        </div>
+
+        <fieldset class="grupo-opciones">
+          <legend>Método de pago</legend>
+
+          <label class="opcion-checkout">
+            <input
+              type="radio"
+              name="metodoPago"
+              value="transferencia"
+              checked
+            >
+
+            <span>
+              <strong>Transferencia a Mercado Pago</strong>
+              <small>
+                Te mostraremos los datos después de generar la orden.
+              </small>
+            </span>
+          </label>
+
+          <label class="opcion-checkout">
+            <input
+              type="radio"
+              name="metodoPago"
+              value="efectivo"
+            >
+
+            <span>
+              <strong>Efectivo</strong>
+              <small>
+                El pago se coordina al retirar o recibir el pedido.
+              </small>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="grupo-campo">
+          <label for="observacionesCliente">
+            Observaciones
+          </label>
+
+          <textarea
+            id="observacionesCliente"
+            rows="4"
+            placeholder="Opcional"
+          ></textarea>
+        </div>
+
+        <div id="mensajeCheckout" class="mensaje-checkout"></div>
+
+        <button
+          type="submit"
+          class="boton-confirmar-compra"
+          id="botonConfirmarCompra"
+        >
+          Generar orden
+        </button>
+
+      </form>
+
+    </section>
+
+    <aside class="resumen-checkout">
+
+      <h2>Resumen de compra</h2>
+
+      <div id="resumenProductos"></div>
+
+      <div class="resumen-total">
+        <span>Total de productos</span>
+        <strong id="totalCheckout">$0</strong>
+      </div>
+
+      <p class="aviso-envio">
+        El costo del envío, si corresponde, se coordina aparte.
+      </p>
+
+    </aside>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/checkout.js"></script>
+
+</body>
+</html>
